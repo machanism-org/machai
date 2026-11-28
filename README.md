@@ -5,7 +5,6 @@
 - If a module is a Git submodule, construct its URL pointing correctly to its remote repository (or specific commit/tree reference) rather than a relative path inside the parent tree.
 -->
 # Machai Project
-
 [![Maven Central](https://img.shields.io/maven-central/v/org.machanism.machai/machai.svg)](https://central.sonatype.com/artifact/org.machanism.machai/machai) [![bindex](https://img.shields.io/badge/bindex-blue.svg)](https://raw.githubusercontent.com/machanism-org/machai/refs/heads/main/bindex.json)
 
 Machai is a multi-module Java toolkit for GenAI-enabled developer automation, bringing together provider-neutral AI access, embeddings, Bindex library discovery, MCP servers, Maven integrations, and Ghostwriter workflows.
