@@ -3,6 +3,21 @@
           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
           xsi:schemaLocation="http://maven.apache.org/changes/2.0.0 https://maven.apache.org/xsd/changes-2.0.0.xsd">
   <body>
+    <release version="1.5.0" date="2026-12-03" description="Adds extensible project layout discovery and non-interactive acts while improving task completion, error handling, and logging.">
+      <action dev="dev" type="add">Project Layout: Added service-provider discovery with deterministic priorities, custom class loaders, built-in providers, and fallback handling.</action>
+      <action dev="dev" type="refactor">Project Layout: Reorganized layout contracts, detection, processing, and providers into the projectlayout package hierarchy and migrated dependent processors and Maven goals.</action>
+      <action dev="dev" type="add">Act Processing: Added an act-name suffix marker that disables interaction for individual executions.</action>
+      <action dev="dev" type="fix">Act Processing: Reset act-specific configuration and restored the default model when selecting a new act to prevent settings from leaking between executions.</action>
+      <action dev="dev" type="add">Task Completion: Added support for ending tasks without a cancellation message.</action>
+      <action dev="dev" type="fix">Process Termination: Treated intentional termination as control flow and propagated it to the command-line handler to preserve the requested exit code.</action>
+      <action dev="dev" type="fix">Act Processing: Reported DNS lookup failures during act resolution as act-not-found errors.</action>
+      <action dev="dev" type="fix">Maven Act Processing: Preserved readable structured errors and original runtime exceptions during class scanning and used the standard cancellation exception.</action>
+      <action dev="dev" type="fix">GenAI Providers: Corrected tool handling in the abstract AI provider implementations.</action>
+      <action dev="dev" type="update">Processor Logging: Pretty-printed valid JSON results and normalized interactive input prompts.</action>
+      <action dev="dev" type="fix">Logging: Applied verbose logger settings reliably while preserving explicit system-property overrides and enabled usage statistics for multi-line act input.</action>
+      <action dev="dev" type="update">Python Packaging: Excluded Bindex Core from the bundled Ghostwriter dependency.</action>
+    </release>
+
     <release version="1.4.3" date="2026-11-08" description="Improves act retry and prompt handling and expands prompt configuration support.">
       <action dev="dev" type="fix">Act Processing: Centralized interactive act retry handling.</action>
       <action dev="dev" type="fix">Maven Act Processing: Cleared stale default prompts before configuring each act to prevent settings from leaking between acts and retries.</action>
@@ -105,5 +120,6 @@
       <action dev="dev" type="add">Added Automated Documentation with Ghostwriter: Repository-scale automation for documentation updates and transformations, guided by embedded GenAI-powered insights.</action>
       <action dev="dev" type="add">Established the foundation for exploring and expanding Machai’s capabilities, providing developers with essential tools to integrate GenAI into their workflows and enhance productivity through metadata-driven automation.</action>
     </release>
+
   </body>
 </document>
