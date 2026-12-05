@@ -51,31 +51,29 @@ Generate or update the content as follows.
 
 # Machai Project
 
-Machai is a multi-module Java toolkit for GenAI-enabled developer automation. It provides provider-neutral GenAI access, embedding support, Bindex library discovery, an MCP server, Maven integrations, and Ghostwriter workflows that can process source code, tests, documentation, site content, configuration, diagrams, and other project files.
+Machai is a multi-module Java toolkit for GenAI-enabled developer automation. It provides provider-neutral GenAI access and embeddings, project-layout discovery, Bindex metadata and semantic library discovery, reusable MCP server infrastructure, Maven integrations, and Ghostwriter workflows for processing source code, tests, documentation, site content, configuration, diagrams, and other project files. Its Python wrapper also makes Ghostwriter workflows accessible to Python applications and command-line users.
 
-The project is designed to make AI-assisted development repeatable and maintainable. Applications can use the GenAI client directly, expose tools through MCP, discover reusable libraries through Bindex, or automate repository-wide updates through the Ghostwriter command line and Maven plugin.
+Applications can use individual libraries directly, run repository automation through the CLI or Maven plugins, discover and register library metadata, or expose tools to MCP-compatible clients. The modules share common foundations so these workflows can be configured and reused across projects.
 
 ## Modules
 
 | Name | Description |
 | --- | --- |
-| [Project Layout](project-layout/) | A Java library that describes, detects, and resolves conventional project directory layouts through a shared API. It supports Maven, Gradle, JavaScript/TypeScript, Python, MS Access, and fallback filesystem layouts, providing source, test, and documentation roots, project metadata, layout-specific module discovery, relative-path utilities, and exclusion-aware filesystem traversal for build tools and repository automation. |
-| [GenAI Client](genai-client/) | A provider-neutral Java library for generative AI integrations. It supports prompt execution, embeddings, provider resolution, usage tracking, web search, MCP servers, and registration of Java methods as AI-callable tools, prompts, and resources. |
-| [Machai MCP Server](machai-mcp-server/) | A Java 17 Model Context Protocol server that exposes Machai functional tools and prompts through STDIO or HTTP transport. It supports stateless and streamable HTTP modes while keeping domain-specific tools in separate runtime libraries. |
-| [MCP Server Maven Plugin](mcp-server-maven-plugin/) | A Maven plugin that starts the Machai MCP Server for a Maven project over HTTP. Its aggregator goals provide stateless or streamable transport and supply project metadata, parameters, tools, and project-directory context to the server. |
-| [Bindex Core](bindex-core/) | Core services for Bindex metadata retrieval, registration, semantic library recommendation, classification, embeddings, and MongoDB-backed persistence. It supports Ghostwriter, Maven plugins, MCP workflows, and AI-assisted project assembly. |
-| [Ghostwriter](ghostwriter/) | An AI-powered, project-wide processing engine and command-line tool for source code, tests, documentation, site content, configuration, diagrams, and other project files. It uses embedded guidance and reusable Acts for repeatable AI-assisted automation. |
-| [Ghostwriter-Py (mgw)](ghostwriter-py/) | A Python 3.9-or-newer API and command-line wrapper around Ghostwriter. It bundles the Java runtime with `mgw`, validates `JAVA_HOME`, and starts JPype lazily. Its `gw`, `gdp`, and `adw` functions support CLI invocation, guidance processing, and Act execution; direct processor calls can resolve local JARs or Maven coordinates through `jgo` and return ordinary Python results. |
-| [GW Maven Plugin](gw-maven-plugin/) | The primary Maven adapter for Ghostwriter. It runs guidance-driven processing or named and prompt-based Acts over selected project files, with project-wide and per-module goals, Maven settings integration, and Java class-introspection tools. |
-| [Ghostwriter MCP Server](gw-mcp-server/) | A runnable Java 17 MCP server that packages Ghostwriter workflows, Bindex metadata services, and the Machai MCP runtime. It exposes project-assistance, metadata retrieval, registration, and library-recommendation capabilities through STDIO or HTTP. |
-| [Bindex Maven Plugin](bindex-maven-plugin/) | A Maven plugin that generates and registers Bindex metadata for Maven projects and reactor builds. It provides reactor-wide and per-module goals that delegate generation and registration to Ghostwriter and Bindex Core workflows. |
-| [Bindex MCP Server](bindex-mcp-server/) | A standalone Java 17 distribution packaging Bindex Core with the Machai MCP runtime. It exposes complete or GraphQL-filtered metadata retrieval, validation and registration from JSON, files, or URLs, schema access, and natural-language library recommendations through STDIO or HTTP. Recommendations use classification, embeddings, and MongoDB-backed search with language, layer, score, and version filters. |
+| [Project Layout](project-layout/) | A Java library for describing and detecting conventional project directory layouts across Maven, Gradle, JavaScript/TypeScript, Python, and MS Access projects. It provides shared access to project metadata, modules, source, test and documentation roots, path utilities, and exclusion-aware filesystem traversal for build tools and repository automation. |
+| [GenAI Client](genai-client/) | A provider-neutral Java library for integrating generative AI into Machai applications. It supports provider resolution, prompts and instructions, tool and resource registration, embeddings, usage tracking, and AI-powered workflows through a shared API. |
+| [Machai MCP Server](machai-mcp-server/) | A reusable Java 17 Model Context Protocol server runtime that discovers and routes configured functional tools and prompts to MCP clients over STDIO or HTTP, including stateless and streamable HTTP transports. |
+| [MCP Server Maven Plugin](mcp-server-maven-plugin/) | A Java 17 Maven plugin whose aggregator goals start the Machai MCP server in stateless or streamable HTTP mode. It supplies Maven project metadata, directory and port context, loads server configuration, registers configured tools, and exposes one server for a reactor build. |
+| [Bindex Core](bindex-core/) | Core services for Bindex metadata retrieval, JSON registration and validation, classification, embeddings, MongoDB-backed persistence, semantic library recommendations, and AI-assisted project assembly. |
+| [Ghostwriter](ghostwriter/) | An AI-powered project-wide processing engine and command-line tool for guidance-driven file processing and reusable Acts. It automates updates to source code, tests, documentation, site content, configuration, diagrams, and other project files. |
+| [Ghostwriter-Py (mgw)](ghostwriter-py/) | A Python 3.9-or-newer API and CLI wrapper for Ghostwriter, bundling its Java runtime and starting JPype lazily after validating `JAVA_HOME`. Its `gw`, `gdp`, and `adw` operations cover CLI invocation, guidance processing, and Act execution; direct processor calls can resolve local JARs or Maven coordinates through `jgo`. |
+| [GW Maven Plugin](gw-maven-plugin/) | The primary Maven adapter for Ghostwriter. Its goals run guidance-driven processing and named or prompt-based Acts on selected project files, supporting project-wide and per-module workflows, Maven settings integration, and Java class introspection. |
+| [Ghostwriter MCP Server](gw-mcp-server/) | An executable Java 17 MCP server distribution combining Ghostwriter project-assistance workflows and Bindex metadata, registration, schema, and library-recommendation capabilities through the Machai MCP runtime over STDIO or HTTP. |
+| [Bindex Maven Plugin](bindex-maven-plugin/) | A Maven plugin integrating Ghostwriter workflows with Bindex Core to generate and register metadata for Maven projects and reactor builds, with reactor-wide and per-module goals and shared workflow configuration. |
+| [Bindex MCP Server](bindex-mcp-server/) | A standalone Java 17 MCP server distribution exposing Bindex Core through the Machai MCP runtime. It provides metadata retrieval, JSON validation and registration, schema access, and semantic library recommendations over STDIO or HTTP. |
 
 ## Project Structure
 
-The project is organized as a Maven parent with eleven cooperating modules. The parent coordinates the build and module lifecycle. Project Layout supplies shared directory resolution, while GenAI Client supplies provider, embedding, and tool abstractions. Machai MCP Server provides the reusable MCP runtime, and MCP Server Maven Plugin starts that runtime from Maven. Bindex Core adds metadata generation, embeddings, persistence, semantic library discovery, and project assembly. Ghostwriter combines project-layout and GenAI processing for guidance-driven repository automation, Ghostwriter-Py exposes that command-line processor to Python through an embedded JVM, and GW Maven Plugin adapts the automation to Maven projects. Bindex Maven Plugin brings metadata generation and registration into Maven builds. Ghostwriter MCP Server packages Ghostwriter and Bindex capabilities, and Bindex MCP Server packages Bindex capabilities, with both distributions using the shared MCP runtime.
-
-The diagram groups the modules into foundation libraries, core services, language integrations, Maven build integration, and ready-to-run MCP servers. External Maven builds invoke the Maven plugins, GenAI providers supply model and embedding services, and MCP clients consume the packaged server capabilities over MCP. Internal relationships connect the processing and metadata services to the foundation libraries and connect each plugin or server distribution to the runtime it starts or publishes. The Python integration embeds and invokes Ghostwriter. All modules inherit from the parent project.
+The project is organized as a Maven parent and eleven cooperating modules. Foundation libraries provide project-layout conventions and provider-neutral GenAI abstractions. Core services build on these foundations to deliver Bindex metadata and semantic discovery, Ghostwriter processing, and the reusable MCP runtime. A Python integration embeds and invokes Ghostwriter, while Maven plugins integrate automation, metadata operations, and server startup into builds. Ready-to-run MCP server distributions package Ghostwriter and Bindex capabilities on the shared MCP runtime. External Maven builds invoke the plugins, GenAI providers supply model and embedding services, and MCP clients access packaged capabilities through the standard protocol. All modules inherit the parent project.
 
 ![Machai project structure](./images/project-structure.png)
 
@@ -83,14 +81,12 @@ The diagram groups the modules into foundation libraries, core services, languag
 
 ### Prerequisites
 
-- A JDK 17 or newer to build the complete reactor. The MCP server, MCP server Maven plugin, Bindex Core, Ghostwriter-Py, GW MCP Server, Bindex Maven Plugin, and Bindex MCP Server require Java 17; Project Layout, GenAI Client, Ghostwriter, and GW Maven Plugin target Java 8 bytecode.
+- JDK 17 or newer to build the complete reactor. Several libraries and plugins target Java 8 bytecode, but the MCP runtime, its Maven plugin, Bindex Core, Ghostwriter-Py, Bindex Maven Plugin, and MCP server distributions require Java 17.
 - Apache Maven 3.8.1 or newer.
-- Git and network access to clone the repository and download dependencies.
-- Provider credentials and service configuration when using GenAI, Bindex, or custom functional tools.
+- Git and network access to clone the repository and resolve dependencies.
+- Provider credentials and service configuration for workflows using GenAI, Bindex repositories, or external tools.
 
 ### Build from source
-
-Clone the repository and build all modules:
 
 ```bash
 git clone https://github.com/machanism-org/machai.git
@@ -98,91 +94,80 @@ cd machai
 mvn clean verify
 ```
 
-To build the site and stage its generated pages, set `MACHAI_SITE` to a writable staging directory used by the site's post-processing configuration, then run:
+To build and stage the project site, set `MACHAI_SITE` to a writable staging directory, then run:
 
 ```bash
 mvn clean install site site:stage
 ```
 
-Some packaging profiles use `MACHANISM_PACK_DIR` for delivery artifacts. Set that environment variable to a writable directory before running `mvn -Ppack install` when a packaged CLI or server distribution is required. The reactor-wide `pack` profile also builds the Python wrapper and requires Python 3.9 or newer with the `build` package installed (`python -m pip install build`). Set `JAVA_HOME` before using the Python wrapper.
+Some packaging profiles write delivery artifacts to `${env.MACHANISM_PACK_DIR}`. Set `MACHANISM_PACK_DIR` to a writable output directory before using a packaging profile. The reactor-wide `pack` profile also builds Ghostwriter-Py and requires Python 3.9 or newer, the Python `build` package (`python -m pip install build`), and a configured `JAVA_HOME`.
 
 ## Usage
 
-### Use a library
+### Add a library dependency
 
-Add a published module as a Maven dependency. For example:
+For example, add GenAI Client to a Maven application (use a published version available to your repository):
 
 ```xml
 <dependency>
   <groupId>org.machanism.machai</groupId>
   <artifactId>genai-client</artifactId>
-  <version>1.4.2</version>
+  <version>1.5.1</version>
 </dependency>
 ```
 
-Use the module pages for provider configuration, API details, and workflow-specific examples.
+Use the module documentation for APIs, provider configuration, and workflow-specific examples.
 
-### Run the MCP server
+### Run an MCP server
 
-Build the server with its packaging profile, add functional tool libraries to the runtime classpath, and start STDIO mode:
+Build the reusable MCP server's executable distribution with its packaging profile, then run in STDIO mode with configured functional tools on the classpath:
 
 ```bash
 mvn -pl machai-mcp-server -Ppack install
-java -cp path/to/machai-mcp-server.jar:path/to/functional-tools.jar org.machanism.machai.mcp.server.McpServer
+java -jar path/to/machai-mcp-server.jar
 ```
 
-Start HTTP mode on port 45000:
+Use HTTP mode on port 45000 with:
 
 ```bash
-java -cp path/to/machai-mcp-server.jar:path/to/functional-tools.jar org.machanism.machai.mcp.server.McpServer --port 45000
+java -jar path/to/machai-mcp-server.jar --port 45000
 ```
 
-These examples use the assembled JAR containing runtime dependencies; substitute its actual output path and the paths to your tool libraries. On Windows, separate classpath entries with `;` instead of `:` and quote the classpath, for example `java -cp "path/to/machai-mcp-server.jar;path/to/functional-tools.jar" org.machanism.machai.mcp.server.McpServer --port 45000`. Connect an HTTP MCP client to `http://localhost:45000/mcp`; add `--session` when streamable HTTP sessions are required.
+These commands assume an assembled runtime JAR. Configure any required functional tools and server properties as described in the server module documentation. In HTTP mode, an MCP client can connect to `http://localhost:45000/mcp`; add `--session` when streamable HTTP sessions are required. Keep diagnostic logging off standard output for STDIO servers.
 
-### Run Ghostwriter through Maven
+### Run Ghostwriter with Maven or Python
 
-Process files containing guidance tags:
+Process files containing guidance tags through the Maven plugin:
 
 ```bash
-mvn org.machanism.machai:gw-maven-plugin:gw
+mvn org.machanism.machai:gw-maven-plugin:1.5.1-SNAPSHOT:gw
 ```
 
-Run an Act or direct prompt against a selected path:
+Run a named Act or prompt against a selected path:
 
 ```bash
-mvn org.machanism.machai:gw-maven-plugin:act -Dgw.act="review Focus on public APIs" -Dgw.path=src/main/java
+mvn org.machanism.machai:gw-maven-plugin:1.5.1-SNAPSHOT:act -Dgw.act="review Focus on public APIs" -Dgw.path=src/main/java
 ```
 
-Configure the required AI provider, model, credentials, Bindex repository, and tool-specific settings before running AI-backed workflows.
-
-### Use the CLI, Python wrapper, and metadata tools
-
-From an unpacked Ghostwriter delivery pack, inspect the CLI options or process a selected path:
-
-```bash
-java -jar gw.jar --help
-java -jar gw.jar src --projectDir .
-```
-
-With Python 3.9 or newer and `JAVA_HOME` configured, install the wrapper and inspect its CLI:
+After installing the Python wrapper, inspect its command-line options:
 
 ```bash
 python -m pip install mgw
 python -m mgw --help
 ```
 
-The wrapper also exposes `gw`, `gdp`, and `adw` for Python applications. Use Bindex Maven Plugin's `bindex` and `register` goals to generate and publish metadata, or their `-per-module` variants for reactor module processing. MCP Server Maven Plugin's `stateless` and `streamable` goals launch an HTTP endpoint from Maven with `-Dmcp.port=45000 -Dmcp.config=gw.properties`. The Ghostwriter and Bindex MCP distributions package their respective tools for MCP clients; consult the linked module pages for service configuration and packaging details.
+Configure the required AI provider, model, credentials, Bindex repository, and tool-specific settings before running AI-backed workflows. See the Ghostwriter and plugin module pages for options, Acts, and configuration.
 
 ## Troubleshooting and Debugging
 
-Machai uses SLF4J SimpleLogger in modules that provide a SimpleLogger binding. Configure it with a `simplelogger.properties` file at the root of the runtime classpath, normally by placing it under `src/main/resources` before packaging. Merely placing it beside a JAR does not add it to the classpath. The following example enables debug logging globally, enables trace logging for Machai packages, writes logs to standard output, and uses a readable timestamped layout:
+For modules using SLF4J SimpleLogger, adjust diagnostic levels with a `simplelogger.properties` file at the root of the runtime classpath. For example, place it in `src/main/resources` before packaging. Package-specific levels override the global default. This configuration enables debug logging globally and trace logging for Machai packages:
 
 ```properties
 org.slf4j.simpleLogger.defaultLogLevel=debug
 org.slf4j.simpleLogger.log.org.machanism=debug
 org.slf4j.simpleLogger.log.org.machanism.machai=trace
 org.slf4j.simpleLogger.logFile=System.out
-# Alternative destinations (enable only one logFile setting):
+# Alternatives: System.err or a writable file path such as logs/machai.log
 # org.slf4j.simpleLogger.logFile=System.err
 # org.slf4j.simpleLogger.logFile=logs/machai.log
 org.slf4j.simpleLogger.showThreadName=true
@@ -193,11 +178,9 @@ org.slf4j.simpleLogger.showDateTime=true
 org.slf4j.simpleLogger.dateTimeFormat=yyyy-MM-dd HH:mm:ss.SSS
 ```
 
-Set `org.slf4j.simpleLogger.logFile=System.err` to send output to standard error, or set it to a writable path such as `logs/machai.log` to use a dedicated log file. The parent directories must already exist and the process must have permission to write there. Package-specific settings override the default level; valid levels include `trace`, `debug`, `info`, `warn`, `error`, and `off`. Remove a package-specific property when the global level should control that package.
+Set `logFile` to `System.out` or `System.err` for console output, or to a writable path for a dedicated log file; create any required parent directory first. For STDIO MCP servers, use `System.err` or a file because standard output is reserved for protocol messages. To adjust the layout, set `showThreadName=false` to hide thread names, `levelInBrackets=false` to remove level brackets, `showShortLogName=false` to show full logger names, `showLogName=false` to hide logger names, or `showDateTime=false` to omit timestamps. Supported levels include `trace`, `debug`, `info`, `warn`, `error`, and `off`.
 
-For STDIO MCP servers, keep logging on `System.err` or in a file: standard output is reserved for protocol messages. Using the `org.slf4j.simpleLogger.` prefix for each property, set `showThreadName=false` or `levelInBrackets=false` to hide those layout elements; set `showShortLogName=false` to display full logger names, or `showLogName=false` to hide logger names. Set `showDateTime=false` to omit timestamps. JVM system properties override the classpath configuration and should be set before logger initialization.
-
-The same settings can be supplied as JVM system properties and are useful when launching a packaged jar without changing its resources:
+JVM system properties can override the classpath configuration when launching a JAR. Put the flags before `-jar`:
 
 ```bash
 java -Dorg.slf4j.simpleLogger.defaultLogLevel=debug \
@@ -207,16 +190,15 @@ java -Dorg.slf4j.simpleLogger.defaultLogLevel=debug \
      -jar machai-mcp-server.jar
 ```
 
-On Windows, use the equivalent single-line command, for example `java -Dorg.slf4j.simpleLogger.defaultLogLevel=debug -Dorg.slf4j.simpleLogger.logFile=System.err -jar machai-mcp-server.jar`. JVM properties must be placed before `-jar`. If logging changes do not take effect, check that `slf4j-simple` is present at runtime, that `simplelogger.properties` is on the effective classpath, and that no other SLF4J provider is selected.
+On Windows, the equivalent is a single-line command: `java -Dorg.slf4j.simpleLogger.defaultLogLevel=debug -Dorg.slf4j.simpleLogger.logFile=System.err -jar machai-mcp-server.jar`. If changes do not take effect, check that `slf4j-simple` is on the runtime classpath, that the properties file is on the effective classpath, and that another SLF4J provider has not been selected.
 
 ## Contributing
 
-1. Open an issue to describe a bug, documentation gap, proposed feature, or design question.
-2. Create a focused branch from the main branch and keep changes limited to the stated problem.
-3. Follow the existing Java and Markdown style, preserve guidance comments, and update relevant module documentation when behavior changes.
-4. Add or update tests for code changes and run `mvn clean verify` before submitting.
-5. Submit a pull request with a clear summary, testing details, and any configuration or compatibility impact.
-6. Respond to review feedback and keep the branch synchronized with the target branch.
+1. Open a GitHub issue describing a bug, documentation gap, feature proposal, or design question.
+2. Create a focused branch from the main branch and keep the change aligned with the issue.
+3. Follow the existing Java and Markdown conventions, preserve guidance comments, and update affected module documentation when behavior changes.
+4. Add or update tests for code changes and run `mvn clean verify` from the project root.
+5. Submit a pull request with a clear summary, testing details, and compatibility or configuration impacts; respond to review feedback.
 
 ## License
 
