@@ -12,12 +12,11 @@
 	<name>Machai Project</name>
 	<!-- @guidance: Summarize the `src/site/markdown/index.md` introduction
 	section and put this conten to the `description` tag.  -->
-	<description>Machai is a multi-module Java toolkit for repeatable
-		GenAI-enabled developer
-		automation. It provides provider-neutral GenAI access, embeddings,
-		Bindex library discovery, MCP tools, Maven integrations, and Ghostwriter
-		command-line workflows for processing source code, tests, documentation,
-		configuration, diagrams, and other project files.</description>
+	<description>Machai is a multi-module Java toolkit for repeatable and maintainable
+		GenAI-enabled developer automation. It provides provider-neutral GenAI
+		access, embeddings, Bindex library discovery, MCP tools, Maven integrations,
+		and Ghostwriter workflows for automating source code, tests, documentation,
+		site content, configuration, diagrams, and other project files.</description>
 	<url>https://machai.machanism.org</url>
 
 	<properties>
