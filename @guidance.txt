@@ -1,1 +1,21 @@
 >>> ${guidances}/root-directory.md
+
+# ROBOTS.TXT UPDATE
+
+Update only the `robots.txt` file in this folder according to the project modules. Do not modify other files.
+
+1. **Source of modules:**
+   - Read the `<modules>` section of the root `pom.xml`. It is the only source of the module list.
+   - For each module, read `<artifactId>` from its `pom.xml` and use it in the URL.
+2. **Base URL:**
+   - Take it from the `<url>` tag of the root `pom.xml`, without a trailing slash.
+3. **Sitemap entries:**
+   - First entry: `Sitemap: [url]/sitemap.xml` for the parent project.
+   - Then one entry per module: `Sitemap: [url]/[artifactId]/sitemap.xml`, in the order of the `<modules>` section.
+   - Add entries for new modules, remove entries for deleted modules, and do not create duplicates.
+4. **Other directives:**
+   - Keep the header comment, `User-agent`, `Allow`, `Crawl-delay` and other existing rules unchanged.
+5. **Formatting:**
+   - Use only forward slashes `/` in URLs.
+   - Do not leave trailing spaces. End the file with a single newline.
+   - Do not add `@guidance` text to `robots.txt`.
